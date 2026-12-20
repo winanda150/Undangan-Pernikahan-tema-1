@@ -1,0 +1,373 @@
+/**
+ * Notifikasi Toast, Modal Konfirmasi, Modal Mempelai & Efek Reaksi
+ */
+
+/* ==========================================================================
+   10. SISTEM NOTIFIKASI TOAST & RESPON VISUAL
+   ========================================================================== */
+
+/* Toast Notification Styles */
+.toast-container {
+    position: fixed;
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    right: calc(20px + env(safe-area-inset-right, 0px));
+    z-index: 20000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+    max-width: calc(100vw - 40px);
+}
+
+.toast {
+    pointer-events: auto;
+    min-width: 240px;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 15px 20px;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #2c3e50;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-left: 5px solid #d4af37;
+    animation: toastSlideIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.toast.success {
+    border-left-color: #28a745;
+}
+
+.toast.error {
+    border-left-color: #dc3545;
+}
+
+@keyframes toastSlideIn {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toastFadeOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(20px);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   11. MODAL KONFIRMASI & AUTENTIKASI KHUSUS MEMPELAI
+   ========================================================================== */
+
+/* Custom Confirmation Modal Styles */
+.custom-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 15000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.custom-modal.show {
+    display: flex;
+}
+
+html.modal-open,
+body.modal-open,
+html.lightbox-open,
+body.lightbox-open {
+    overflow: hidden !important;
+}
+
+.modal-content-confirm {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Styles for content inside the confirmation modal */
+.modal-header-confirm {
+    margin-bottom: 15px;
+}
+
+.modal-header-confirm i {
+    font-size: 3.5rem;
+    color: #dc3545;
+}
+
+.modal-content-confirm h3 {
+    margin-bottom: 10px;
+    color: #bfa100;
+    font-size: 1.4rem;
+}
+
+.modal-content-confirm p {
+    font-size: 1rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.modal-content-confirm .modal-actions-confirm {
+    display: flex;
+    gap: 15px;
+    /* Jarak antar tombol */
+    justify-content: center;
+    margin-top: 25px;
+    /* Jarak dari teks di atasnya */
+}
+
+.modal-content-confirm .modal-actions-confirm button {
+    flex: 1;
+    /* Membuat tombol memiliki lebar yang sama */
+    padding: 10px 15px;
+    border-radius: 8px !important;
+    /* Mengabaikan radius 30px dari class .btn-event */
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid;
+    /* Border dasar untuk konsistensi */
+    height: auto;
+    display: inline-block;
+}
+
+.modal-content-confirm .modal-actions-confirm #btn-cancel-confirm {
+    background: #f0f0f0 !important;
+    color: #555 !important;
+    border-color: #ddd !important;
+}
+
+.modal-content-confirm .modal-actions-confirm #btn-cancel-confirm:hover {
+    background: #e0e0e0 !important;
+    border-color: #ccc !important;
+}
+
+.modal-content-confirm .modal-actions-confirm #btn-delete-confirm {
+    background: #dc3545 !important;
+    /* Warna merah untuk tombol hapus */
+    color: white !important;
+    border-color: #dc3545 !important;
+}
+
+.modal-content-confirm .modal-actions-confirm #btn-delete-confirm:hover {
+    background: #c82333 !important;
+    border-color: #bd2130 !important;
+}
+
+/* Modern Auth Modal (Mode Mempelai) Styles */
+.auth-header-icon i {
+    font-size: 3.2rem !important;
+    color: #d4af37 !important;
+}
+
+.auth-modal-content {
+    max-width: 400px;
+}
+
+.auth-form {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.auth-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.auth-input-wrapper input {
+    width: 100%;
+    padding: 13px 45px 13px 42px;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 12px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    background: #fdfdfd;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.auth-input-wrapper input:focus {
+    border-color: #d4af37;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+}
+
+.auth-input-icon {
+    position: absolute;
+    left: 14px;
+    color: #d4af37;
+    font-size: 1.15rem;
+    pointer-events: none;
+}
+
+.btn-toggle-pwd {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 1.15rem;
+    cursor: pointer;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-toggle-pwd:hover {
+    color: #bfa100;
+    transform: scale(1.1);
+}
+
+.modal-content-confirm .modal-actions-confirm #btn-cancel-auth {
+    background: #f0f0f0 !important;
+    color: #555 !important;
+    border-color: #ddd !important;
+}
+
+.modal-content-confirm .modal-actions-confirm #btn-cancel-auth:hover {
+    background: #e0e0e0 !important;
+    border-color: #ccc !important;
+}
+
+.modal-content-confirm .modal-actions-confirm #btn-submit-auth {
+    background: #d4af37 !important;
+    color: white !important;
+    border-color: #d4af37 !important;
+}
+
+.modal-content-confirm .modal-actions-confirm #btn-submit-auth:hover {
+    background: #bfa100 !important;
+    border-color: #bfa100 !important;
+}
+
+/* Animasi getar ketika password salah */
+@keyframes shakeError {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-8px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(8px);
+    }
+}
+
+.auth-modal-content.shake {
+    animation: shakeError 0.4s ease-in-out;
+}
+
+/* Floating Hearts Animation */
+.floating-heart {
+    position: fixed;
+    color: #d4af37;
+    /* Warna emas tema undangan */
+    pointer-events: none;
+    z-index: 15000;
+    animation: floatUpAndFade var(--duration) ease-out forwards;
+    font-size: var(--size);
+}
+
+@keyframes floatUpAndFade {
+    0% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: var(--op);
+    }
+
+    100% {
+        transform: translate(calc(-50% + var(--tx)), -30px) scale(0.5) rotate(var(--rot));
+        opacity: 0;
+    }
+}
+
+@keyframes shiverEffect {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    50% {
+        transform: translateX(4px);
+    }
+
+    75% {
+        transform: translateX(-4px);
+    }
+}
+
+.shiver-effect {
+    display: inline-block;
+    animation: shiverEffect 0.4s ease-in-out;
+    position: relative;
+    z-index: 1;
+}
+
+.like-btn.shiver-effect {
+    display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .shiver-effect {
+        animation: none !important;
+    }
+}

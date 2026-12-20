@@ -1,0 +1,11 @@
+# Normalisasi akhir baris lintas sistem operasi (LF untuk teks, biner untuk media)
+* text=auto eol=lf
+
+*.webp binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.mp3 binary
+*.woff binary
+*.woff2 binary

@@ -1,0 +1,489 @@
+/**
+ * Cover Utama, Kontroler Musik, Partikel Emas & Gelombang Ombak
+ */
+
+/* ==========================================================================
+   02. KONTROLER MUSIK LATAR & STATUS NOTIFIKASI HUD
+   ========================================================================== */
+
+/* Music Control Button */
+.music-control {
+    position: fixed;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    right: calc(20px + env(safe-area-inset-right, 0px));
+    z-index: 12000;
+    width: 45px;
+    height: 45px;
+    background: rgba(212, 175, 55, 0.85);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s ease;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.music-control.visible {
+    visibility: visible;
+    opacity: 1;
+}
+
+.music-control:hover {
+    background: #bfa100;
+}
+
+.music-control i {
+    font-size: 1.4rem;
+}
+
+/* Music Status Text Label */
+.music-status-text {
+    position: fixed;
+    bottom: calc(29px + env(safe-area-inset-bottom, 0px));
+    right: calc(75px + env(safe-area-inset-right, 0px));
+    background: rgba(212, 175, 55, 0.9);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(10px);
+    transition: all 0.4s ease;
+    z-index: 12000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+}
+
+.music-status-text.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Gelombang saat musik diputar */
+.music-control.playing::before,
+.music-control.playing::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 50%;
+    background: rgba(212, 175, 55, 0.4);
+    animation: pulse-wave 2s infinite;
+    z-index: -1;
+}
+
+.music-control.playing::after {
+    animation-delay: 1s;
+}
+
+@keyframes pulse-wave {
+    0% {
+        transform: scale(1);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: scale(2.2);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   03. COVER UTAMA, PARTIKEL EMAS & GELOMBANG OMBAK
+   ========================================================================== */
+
+/* Cover Section Styles */
+.cover {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+/* Penyesuaian Layout Cover saat Mode Landscape (Mobile / Layar Pendek) agar tidak overflow */
+@media (max-height: 560px) {
+    .cover.is-landscape .cover-content {
+        margin-bottom: 22vh;
+        /* Dinaikkan agar konten tidak tertutup wave saat mode landscape */
+    }
+
+    .cover.is-landscape h1 {
+        font-size: 2.2rem;
+        /* Perkecil ukuran nama */
+        margin: 5px 0;
+    }
+
+    .cover.is-landscape .guest-name {
+        margin-bottom: 12px;
+    }
+}
+
+.cover-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: #121820;
+    overflow: hidden;
+}
+
+/* Skeleton Loading Shimmer untuk Background Cover */
+.cover-bg.skeleton {
+    background: linear-gradient(
+        90deg,
+        #0d1117 0%,
+        #161f2c 25%,
+        #253347 50%,
+        #161f2c 75%,
+        #0d1117 100%
+    );
+    background-size: 200% 100%;
+    animation: coverSkeletonShimmer 2.2s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cover-bg.skeleton {
+        animation: none !important;
+    }
+}
+
+@keyframes coverSkeletonShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.cover-content {
+    z-index: 1100;
+    margin-bottom: 20vh;
+    /* Dinaikkan secara signifikan agar aman dari jangkauan wave di bawahnya */
+    transition: margin-bottom 0.5s ease-in-out;
+}
+
+.cover-bg::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    /* Mencakup setengah bagian bawah layar */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+    z-index: 3;
+    /* Berada di atas .img-1 (z-index 1) dan .img-2 (z-index 2) */
+    pointer-events: none;
+}
+
+.bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: brightness(0.7);
+    /* Membuat teks lebih mudah dibaca */
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+/* Strategi Stacking: img-1 jadi base, img-2 yang memudar */
+.img-1 {
+    z-index: 1;
+}
+
+.img-1.loaded {
+    opacity: 1;
+    animation: kenBurnsBase 10s infinite alternate;
+}
+
+.img-2 {
+    z-index: 2;
+    opacity: 0;
+}
+
+.img-2.loaded {
+    animation: kenBurnsTop 10s infinite alternate, fadeEffect 10s infinite alternate;
+}
+
+/* Zoom perlahan dari 1.1 ke 1.2 */
+@keyframes kenBurnsBase {
+    from {
+        transform: scale(1.1);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+/* Zoom perlahan dari 1.0 ke 1.1 */
+@keyframes kenBurnsTop {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+/* Animasi Fade yang mulus tanpa memperlihatkan background */
+@keyframes fadeEffect {
+
+    0%,
+    20% {
+        opacity: 0;
+    }
+
+    /* Menampilkan img-1 (base) sepenuhnya */
+    80%,
+    100% {
+        opacity: 1;
+    }
+
+    /* Menampilkan img-2 di atas img-1 */
+}
+
+/* Animasi Ultra Smooth & Cinematic untuk Konten Cover (Silky 60/120fps, Bebas Reflow & Jitter) */
+@keyframes coverFadeUp {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.cover-content h1,
+.cover-content .event-date,
+.cover-content .recipient-text,
+.cover-content .guest-name,
+.cover-content .open-btn {
+    opacity: 0;
+    animation: coverFadeUp 1.1s cubic-bezier(0.25, 1, 0.5, 1) both;
+    will-change: transform, opacity;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.cover-content h1 {
+    font-size: 3rem;
+    margin: 10px 0;
+    /* Merapatkan jarak antara salam dan nama */
+    letter-spacing: 5px;
+    animation-delay: 0.1s;
+}
+
+.event-date {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    /* Jarak tanggal ke bagian sapaan tamu dirapatkan */
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation-delay: 0.25s;
+}
+
+.recipient-text {
+    font-size: 0.9rem;
+    font-weight: 300;
+    margin-bottom: 8px;
+    animation-delay: 0.4s;
+}
+
+.guest-name {
+    font-size: clamp(1.25rem, 4vw, 1.6rem);
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 20px;
+    /* Merapatkan jarak nama tamu ke tombol */
+    font-weight: 600;
+    letter-spacing: 1px;
+    word-break: break-word;
+    transition: margin-bottom 0.5s ease-in-out;
+    animation-delay: 0.55s;
+}
+
+/* Responsive Wave Animation Styles */
+:root {
+    --wave-height: 100px;
+    --wave-width: 1000px;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --wave-height: 75px;
+        --wave-width: 700px;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --wave-height: 65px;
+        --wave-width: 550px;
+    }
+}
+
+.cover .wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--wave-height);
+    background: url('../../assets/images/decorations/wave.webp');
+    background-size: var(--wave-width) var(--wave-height);
+}
+
+.cover .wave.wave1 {
+    animation: animate 30s linear infinite;
+    z-index: 1000;
+    opacity: 1;
+    animation-delay: 0s;
+    bottom: calc(var(--wave-height) * -0.3);
+    will-change: background-position;
+}
+
+.cover .wave.wave2 {
+    animation: animate2 15s linear infinite;
+    z-index: 999;
+    opacity: 0.5;
+    animation-delay: -5s;
+    bottom: calc(var(--wave-height) * -0.2);
+    will-change: background-position;
+}
+
+.cover .wave.wave3 {
+    animation: animate 30s linear infinite;
+    z-index: 998;
+    opacity: 0.2;
+    animation-delay: -2s;
+    bottom: calc(var(--wave-height) * -0.15);
+    will-change: background-position;
+}
+
+.cover .wave.wave4 {
+    animation: animate2 5s linear infinite;
+    z-index: 997;
+    opacity: 0.7;
+    animation-delay: -5s;
+    bottom: calc(var(--wave-height) * -0.1);
+    will-change: background-position;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .particle {
+        animation: none !important;
+    }
+}
+
+@keyframes animate {
+    0% {
+        background-position-x: 0;
+    }
+
+    100% {
+        background-position-x: var(--wave-width);
+    }
+}
+
+@keyframes animate2 {
+    0% {
+        background-position-x: 0;
+    }
+
+    100% {
+        background-position-x: calc(var(--wave-width) * -1);
+    }
+}
+
+.open-btn {
+    margin-top: 10px;
+    /* Menyesuaikan margin atas tombol agar tidak terlalu jauh */
+    padding: 12px 35px;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+    text-transform: uppercase;
+    animation-delay: 0.7s;
+    pointer-events: auto;
+}
+
+.open-btn:hover {
+    background: white;
+    color: #333;
+}
+
+/* Gold Particles Styles */
+.particles-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 5;
+    /* Di atas background overlay (3), di bawah konten (1100) */
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    top: -10px;
+    background: radial-gradient(circle, #ffe08a 0%, #d4af37 100%);
+    border-radius: 50%;
+    pointer-events: none;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    opacity: 0;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.7;
+    }
+
+    80% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}

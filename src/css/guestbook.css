@@ -1,0 +1,691 @@
+/**
+ * Konfirmasi Kehadiran, Buku Tamu Real-Time, Balasan & Emoji Picker
+ */
+
+/* ==========================================================================
+   07. KONFIRMASI KEHADIRAN & BUKU TAMU REAL-TIME FIRESTORE
+   ========================================================================== */
+
+/* Hybrid Attendance Section */
+.attendance-section {
+    padding: 50px 50px;
+    background-color: #ffffff;
+    max-width: 1300px;
+    margin: 0 auto;
+    overflow-x: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
+}
+
+.attendance-wrapper {
+    display: flex;
+    gap: 30px;
+    /* Perkecil gap default agar lebih aman di tablet */
+    align-items: flex-start;
+}
+
+.attendance-form-container,
+.attendance-list-container {
+    flex: 1 1 0;
+    min-width: 0;
+    /* Mencegah kolom meluap saat ada konten panjang */
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+}
+
+.attendance-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.04);
+    height: auto;
+}
+
+.attendance-card label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #bfa100;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+.feed-header {
+    font-family: 'Cinzel', serif;
+    color: #bfa100;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(212, 175, 55, 0.1);
+    text-align: center;
+}
+
+.feed-header span {
+    color: #d4af37;
+    font-weight: normal;
+}
+
+.guestbook-list {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .guestbook-list {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb, #d4af37) var(--scrollbar-track, #ffffff);
+    }
+}
+
+/* Samakan lebar & gaya scrollbar komentar dengan scrollbar utama tanpa tombol panah atas/bawah */
+@supports selector(::-webkit-scrollbar) {
+    .guestbook-list::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    .guestbook-list::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    .guestbook-list::-webkit-scrollbar-track {
+        background: var(--scrollbar-track, #ffffff);
+    }
+
+    .guestbook-list::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--scrollbar-thumb, #d4af37), var(--scrollbar-thumb-hover, #bfa100));
+        border-radius: 10px;
+        border: 2px solid var(--scrollbar-track, #ffffff);
+    }
+
+    .guestbook-list::-webkit-scrollbar-thumb:hover {
+        background: var(--scrollbar-thumb-hover, #bfa100);
+    }
+}
+
+.guestbook-item {
+    background: rgba(212, 175, 55, 0.03);
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    width: 100%;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.08);
+}
+
+.guestbook-item:last-child {
+    margin-bottom: 0;
+}
+
+.guestbook-item:hover {
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+/* Tampilan Khusus Pesan yang Disematkan (Pinned Message) */
+.pinned-messages-list {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.pinned-messages-list .guestbook-item {
+    margin-bottom: 0;
+    /* Menghilangkan margin ganda karena sudah ada gap: 15px */
+}
+
+.guestbook-item.is-pinned {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.09) 0%, rgba(255, 255, 255, 0.98) 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.45);
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.12);
+    position: relative;
+}
+
+.guestbook-item.is-pinned:hover {
+    border-color: rgba(212, 175, 55, 0.65);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.18);
+}
+
+/* Ikon Indikator Pesan Disematkan di Samping Kanan Status Kehadiran */
+.gb-pinned-icon {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #d4af37;
+    font-size: 0.95rem;
+    line-height: 1;
+    flex-shrink: 0;
+    padding: 0 2px;
+}
+
+.guestbook-item.is-pinned .gb-pinned-icon.show {
+    display: inline-flex;
+}
+
+.gb-pinned-icon i {
+    transform: rotate(15deg);
+    display: inline-block;
+}
+
+/* Sembunyikan ikon indikator statis saat mode Mempelai/Admin aktif karena sudah ada pin-btn di gb-admin-actions */
+.mempelai-mode .gb-pinned-icon {
+    display: none !important;
+}
+
+.gb-header-row {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.gb-avatar {
+    font-size: 2.5rem;
+    color: #d4af37;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+}
+
+.gb-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    /* Penting: Mengizinkan container mengecil agar teks di dalamnya bisa terpotong */
+}
+
+.gb-top-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 2px;
+    flex-wrap: nowrap;
+    /* Mencegah badge turun ke bawah agar nama bisa terpotong */
+    overflow: hidden;
+}
+
+.gb-meta {
+    margin-bottom: 8px;
+}
+
+.gb-name {
+    font-family: 'Montserrat', sans-serif;
+    color: #bfa100;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    /* Paksa teks dalam satu baris */
+    overflow: hidden;
+    /* Sembunyikan teks yang meluap */
+    text-overflow: ellipsis;
+    /* Tambahkan "..." di akhir teks */
+    flex-shrink: 1;
+    /* Izinkan nama mengecil jika ruang sempit */
+    min-width: 0;
+    /* Syarat wajib agar ellipsis bekerja dalam flexbox */
+}
+
+.status-badge {
+    font-size: 0.65rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    font-weight: 600;
+    flex-shrink: 0;
+    /* Pastikan badge tidak ikut gepeng/mengecil */
+    white-space: nowrap;
+    /* Menjamin teks 'Hadir/Absen' tidak turun ke baris baru */
+}
+
+.status-hadir {
+    background: rgba(40, 167, 69, 0.1);
+    color: #28a745;
+}
+
+.status-absen {
+    background: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+}
+
+.gb-message {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.65;
+    margin-bottom: 10px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    display: block;
+    text-align: justify;
+    text-justify: inter-word;
+    text-align-last: left;
+    text-wrap: pretty;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    white-space: pre-line;
+}
+
+/* Pesan singkat atau dengan baris-baris pendek otomatis rata kiri agar tidak renggang */
+.gb-message.short-msg {
+    text-align: left;
+    text-justify: auto;
+}
+
+.gb-message::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.msg-text {
+    display: inline;
+    white-space: pre-line;
+}
+
+/* WhatsApp-Style Universal Emoji */
+img.emoji {
+    height: 1.22em;
+    width: 1.22em;
+    margin: 0 0.12em;
+    vertical-align: -0.22em;
+    display: inline-block;
+}
+
+@keyframes fadeInText {
+    from {
+        opacity: 0;
+        transform: translateY(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-text {
+    animation: fadeInText 0.4s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease-out forwards;
+    animation-fill-mode: both;
+}
+
+.gb-time {
+    font-size: 0.7rem;
+    color: #bbb;
+}
+
+.read-more-btn {
+    background: none;
+    border: none;
+    color: #bfa100;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 4px;
+    display: inline;
+    vertical-align: baseline;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.read-more-btn:hover {
+    color: #8c7300;
+    text-decoration: underline;
+}
+
+.gb-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.reply-btn {
+    background: none;
+    border: none;
+    color: #bfa100;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.reply-btn:hover {
+    text-decoration: underline;
+}
+
+.like-btn {
+    background: none;
+    border: none;
+    color: #bfa100;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.like-btn i {
+    /* Transition for icon color */
+    transition: color 0.3s ease;
+}
+
+.like-btn i.bi-heart-fill {
+    color: #e74c3c;
+    /* Memberikan warna merah saat icon sudah di-like (aktif) */
+}
+
+.like-btn .like-count {
+    /* Transition for like count number color */
+    transition: color 0.3s ease;
+}
+
+.like-btn .like-count.liked {
+    color: #e74c3c;
+    /* Memberikan warna merah pada angka saat di-like */
+}
+
+.gb-admin-actions {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.mempelai-mode .gb-admin-actions {
+    display: inline-flex;
+}
+
+.pin-btn {
+    background: none;
+    border: none;
+    color: #a0aec0;
+    font-size: 1.05rem;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.2s ease, color 0.2s ease;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.pin-btn:hover {
+    transform: scale(1.15);
+    color: #bfa100;
+}
+
+.pin-btn.pinned {
+    color: #d4af37;
+}
+
+.pin-btn.pinned i {
+    transform: rotate(15deg);
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0;
+    display: none;
+    margin-left: auto;
+    transition: transform 0.2s ease;
+    line-height: 1;
+    flex-shrink: 0;
+    /* Pastikan tombol hapus tidak ikut gepeng */
+}
+
+.delete-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Tampilkan tombol hapus hanya jika dalam mode Mempelai */
+.mempelai-mode .delete-btn {
+    display: inline-block;
+}
+
+.gb-reply {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(212, 175, 55, 0.2);
+    padding-left: 35px;
+    position: relative;
+}
+
+.gb-reply::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 5px;
+    width: 1.5px;
+    background: rgba(212, 175, 55, 0.4);
+    border-radius: 2px;
+}
+
+/* Gaya untuk mention nama yang dibalas */
+.reply-to-mention {
+    color: #bfa100;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin-right: 5px;
+    display: inline;
+    text-decoration: none;
+}
+
+/* Menyesuaikan ukuran avatar di dalam balasan agar tidak terlalu dominan */
+.gb-reply .gb-avatar {
+    font-size: 1.8rem;
+}
+
+.gb-reply .gb-header-row {
+    margin-bottom: 8px;
+}
+
+.view-reply-btn {
+    background: none;
+    border: none;
+    color: #888;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s ease;
+}
+
+.view-reply-btn:hover {
+    color: #bfa100;
+}
+
+
+/* Reply Mode Indicator in Form */
+.reply-mode-bar {
+    display: none;
+    /* Sembunyikan secara default */
+    background: #f8f9fa;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border-left: 4px solid #d4af37;
+    margin-bottom: 20px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.reply-mode-bar span {
+    font-size: 0.85rem;
+    color: #666;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+    /* Penting agar ellipsis bekerja pada baris indikator balas */
+    margin-right: 10px;
+}
+
+.reply-mode-bar strong {
+    color: #bfa100;
+}
+
+.btn-cancel-reply {
+    border: none;
+    background: none;
+    color: #dc3545;
+    cursor: pointer;
+    font-weight: bold;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    line-height: 1;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    touch-action: manipulation;
+}
+
+.btn-cancel-reply:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+.btn-cancel-reply:active {
+    transform: scale(0.92);
+}
+
+.verified-icon {
+    color: #1d9bf0;
+    /* Warna biru verified */
+    font-size: 0.85rem;
+    margin-left: 3px;
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: #ffffff;
+    color: #2c3e50;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.5;
+}
+
+/* Menghilangkan gaya bawaan iOS dan menambahkan panah kustom */
+.form-group select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23bfa100' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 12px;
+    cursor: pointer;
+    padding-right: 40px;
+    /* Memberi ruang agar teks tidak menabrak ikon panah */
+}
+
+/* Memastikan background option tetap putih di perangkat mobile */
+.form-group select option {
+    background-color: #ffffff;
+    color: #2c3e50;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.guestbook-item small {
+    font-size: 0.75rem;
+    color: #999;
+    display: block;
+}
+
+/* Navigasi Paginasi Buku Tamu */
+.pagination-controls {
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+    padding-bottom: 0;
+}
+
+.pagination-controls .btn-pagination {
+    padding: 8px 14px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.page-indicator {
+    font-size: 0.8rem;
+    color: #bfa100;
+    font-weight: 600;
+    white-space: nowrap;
+    text-align: center;
+}

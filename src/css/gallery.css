@@ -1,0 +1,350 @@
+/**
+ * Galeri Foto Masonry, Skeleton Shimmer & Lightbox
+ */
+
+/* ==========================================================================
+   06. GALERI FOTO & GRID MASONRY MOMEN BAHAGIA
+   ========================================================================== */
+
+/* Gallery Section Styles */
+.gallery-section {
+    padding: 30px 50px;
+    /* Atas-bawah 80px, Kiri-kanan 50px */
+    background-color: #ffffff;
+    max-width: 1300px;
+    margin: 0 auto;
+    /* Memastikan section berada di tengah layar */
+    overflow: hidden;
+}
+
+#gallery .container {
+    max-width: 100%;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 120px;
+    /* Tinggi dasar per unit */
+    grid-auto-flow: dense;
+    gap: 15px;
+    margin-top: 40px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    /* Border radius 20px saja */
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    transition: transform 0.5s ease;
+    background-color: #f8f8f8;
+    /* Placeholder warna sebelum gambar muncul */
+    backface-visibility: hidden;
+    /* Memicu GPU acceleration */
+    transform: translateZ(0);
+    /* Tambahan hint untuk layer promotion */
+    contain: content;
+    /* Mengisolasi elemen galeri agar render lebih cepat */
+}
+
+/* Skeleton Loading Shimmer untuk Gallery Item */
+.gallery-item.skeleton {
+    background: linear-gradient(
+        90deg,
+        #f0f2f5 0%,
+        #e2e6ea 25%,
+        #f8f9fa 50%,
+        #e2e6ea 75%,
+        #f0f2f5 100%
+    );
+    background-size: 200% 100%;
+    animation: gallerySkeletonShimmer 1.8s infinite linear;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-item.skeleton {
+        animation: none !important;
+    }
+}
+
+.gallery-item.skeleton::after {
+    display: none;
+}
+
+.gallery-item.skeleton img {
+    opacity: 0;
+}
+
+@keyframes gallerySkeletonShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+    /* Agar tidak menghalangi klik pada gambar */
+    z-index: 1;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.gallery-item.portrait {
+    grid-row: span 3;
+    /* Tinggi 3 unit */
+}
+
+.gallery-item.landscape {
+    grid-row: span 2;
+    /* Tinggi 2 unit */
+}
+
+.gallery-item.portrait.momen11 {
+    grid-row: span 4;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.5s ease-in-out, transform 0.7s ease, filter 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+    filter: brightness(0.8);
+}
+
+/* Lightbox/Modal Galeri */
+.lightbox {
+    display: none;
+    pointer-events: none;
+    position: fixed;
+    z-index: 14000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease, display 0.3s ease;
+    transition-behavior: allow-discrete;
+}
+
+.lightbox.show {
+    display: flex;
+    pointer-events: auto;
+    opacity: 1;
+}
+
+@starting-style {
+    .lightbox.show {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lightbox {
+        transition-duration: 0.1s;
+    }
+}
+
+.lightbox-img {
+    max-width: 100%;
+    max-height: 80vh;
+    border-radius: 10px;
+    object-fit: contain;
+    transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    perspective: 1000px;
+    touch-action: none;
+}
+
+.lightbox-img.zoomed {
+    cursor: grab;
+}
+
+.lightbox-img.changing {
+    opacity: 0;
+    transform: scale(0.95);
+}
+
+/* Slide Transition: Next (Keluar ke Kiri, Masuk dari Kanan) */
+.lightbox-img.slide-next-out {
+    opacity: 0;
+    transform: translateX(-100px) scale(0.9);
+}
+
+.lightbox-img.slide-next-in {
+    opacity: 0;
+    transform: translateX(100px) scale(0.9);
+    transition: none;
+    /* Pindah ke posisi awal secara instan */
+}
+
+/* Slide Transition: Prev (Keluar ke Kanan, Masuk dari Kiri) */
+.lightbox-img.slide-prev-out {
+    opacity: 0;
+    transform: translateX(100px) scale(0.9);
+}
+
+.lightbox-img.slide-prev-in {
+    opacity: 0;
+    transform: translateX(-100px) scale(0.9);
+    transition: none;
+    /* Pindah ke posisi awal secara instan */
+}
+
+/* Loading Spinner */
+.lightbox-loader {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    z-index: 10000;
+}
+
+.lightbox-loader.show {
+    display: flex;
+}
+
+.loader-text {
+    color: #d4af37;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(212, 175, 55, 0.2);
+    border-top: 3px solid #d4af37;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.lightbox-counter {
+    position: absolute;
+    top: 20px;
+    left: 15px;
+    color: #ffffff;
+    font-size: 1.1rem;
+    z-index: 10001;
+    font-family: 'Cinzel', serif;
+    background: rgba(0, 0, 0, 0.38);
+    padding: 4px 10px;
+    border-radius: 16px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-toolbar {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 10px;
+    z-index: 10002;
+}
+
+.toolbar-btn {
+    background: rgba(0, 0, 0, 0.35);
+    border: none;
+    color: #ffffff;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.toolbar-btn:hover {
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0.9;
+}
+
+.lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.38);
+    color: #ffffff;
+    border: none;
+    font-size: 1.5rem;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+    z-index: 10001;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-nav:hover {
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0.95;
+}
+
+.lightbox-prev {
+    left: 80px;
+}
+
+.lightbox-next {
+    right: 80px;
+}
+
+.gallery-item img {
+    cursor: pointer;
+}

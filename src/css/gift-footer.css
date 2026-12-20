@@ -1,0 +1,360 @@
+/**
+ * Tanda Kasih Digital (Bank), Hadiah Fisik & Footer Utama
+ */
+
+/* ==========================================================================
+   08. TANDA KASIH DIGITAL & PENGIRIMAN KADO FISIK
+   ========================================================================== */
+
+/* Gift Section Styles */
+.gift-section {
+    padding: 50px 50px;
+    background-color: #ffffff;
+    max-width: 1300px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.gift-layout-wrapper {
+    display: flex;
+    gap: 50px;
+    /* Jarak antar kolom */
+    align-items: flex-start;
+    /* Mengatur agar tinggi kolom menyesuaikan kontennya sendiri */
+    flex-wrap: wrap;
+    /* Izinkan kolom untuk membungkus pada layar kecil */
+    justify-content: center;
+    /* Pusatkan konten saat membungkus */
+}
+
+.gift-column {
+    background: #ffffff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.gift-column-left {
+    flex: 1.4;
+    min-width: 320px;
+}
+
+.gift-column-right {
+    flex: 1;
+    min-width: 320px;
+}
+
+.gift-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: flex-start;
+    margin-bottom: 25px;
+    color: #bfa100;
+}
+
+.gift-header i {
+    font-size: 2rem;
+}
+
+.gift-header h3 {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+
+.gift-text {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 25px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+.address-box {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.address-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.address-item i {
+    font-size: 1.5rem;
+    color: #d4af37;
+    margin-top: 3px;
+}
+
+.address-item strong {
+    display: block;
+    font-size: 0.9rem;
+    color: #bfa100;
+    margin-bottom: 5px;
+}
+
+.address-item p {
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.btn-map {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-map:hover {
+    background: #d4af37;
+    color: white;
+}
+
+.bank-card-container-stacked {
+    display: flex;
+    flex-direction: column;
+    /* Tumpuk kartu secara vertikal */
+    gap: 25px;
+    /* Jarak antar kartu yang ditumpuk */
+    width: 100%;
+    /* Buat kontainer mengambil lebar penuh dari induknya */
+    align-items: center;
+    /* Pusatkan kartu secara horizontal jika lebarnya kurang dari 100% */
+}
+
+.bank-card {
+    width: 100%;
+    /* Buat kartu mengambil lebar penuh dari kontainernya */
+    max-width: 100%;
+    background: linear-gradient(135deg, #ffffff 0%, #fff9e6 100%);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: left;
+    position: relative;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.bank-logo {
+    position: relative;
+    z-index: 2;
+    font-family: 'Cinzel', serif;
+    font-weight: bold;
+    color: #d4af37;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+/* Kontainer Flexbox baru untuk nomor, nama, dan tombol */
+.bank-details-flex-wrapper {
+    display: flex;
+    align-items: center;
+    /* Sejajarkan item secara vertikal saat dalam satu baris */
+    flex-wrap: wrap;
+    /* Izinkan item untuk membungkus ke baris berikutnya */
+    margin-bottom: 5px;
+    /* Jarak di bawah grup ini */
+    position: relative;
+    /* Pertahankan positioning untuk z-index jika diperlukan */
+    z-index: 2;
+    /* Pertahankan z-index jika diperlukan */
+}
+
+/* Wrapper untuk nomor rekening */
+.bank-number-display {
+    order: 1;
+    /* Urutan default: nomor pertama */
+    flex-shrink: 1;
+    /* Izinkan nomor untuk menyusut jika perlu */
+    min-width: 0;
+    /* Penting untuk teks yang meluap dalam item flex */
+}
+
+
+.bank-number {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: #2c3e50;
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+.bank-name {
+    position: relative;
+    z-index: 2;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 0;
+}
+
+/* Sesuaikan gaya .bank-name agar bekerja dengan flexbox baru */
+.bank-details-flex-wrapper .bank-name {
+    order: 3;
+    /* Urutan default: nama setelah nomor dan tombol */
+    flex-basis: 100%;
+    /* Paksa nama ke baris baru di desktop */
+    margin-top: 5px;
+    /* Jarak antara nomor/tombol dan nama */
+}
+
+.btn-copy {
+    background: none;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    order: 2;
+    /* Urutan default: tombol di samping nomor */
+    margin-left: auto;
+    /* Dorong ke kanan saat dalam satu baris dengan nomor */
+    margin-top: 0;
+    transition: 0.3s;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.btn-copy:hover {
+    background: #d4af37;
+    color: white;
+}
+
+/* ==========================================================================
+   09. FOOTER UTAMA & TAUTAN MEDIA SOSIAL
+   ========================================================================== */
+
+/* Main Footer Styles */
+#main-footer {
+    padding: 60px 50px 60px;
+    background-color: #fdfdfd;
+    /* Light background, consistent with event section */
+    background-image: radial-gradient(#d4af37 0.5px, transparent 0.5px);
+    /* Subtle gold dots */
+    background-size: 30px 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    /* Subtle top border */
+}
+
+#main-footer .container {
+    max-width: 100%;
+    /* Override default container max-width */
+}
+
+.footer-top {
+    margin-bottom: 30px;
+}
+
+.footer-thankyou {
+    font-size: 1.2rem;
+    color: #bfa100;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.footer-top-icon {
+    font-size: 2.5rem;
+    color: #d4af37;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.footer-description {
+    font-size: 0.9rem;
+    color: #777;
+    max-width: 500px;
+    margin: 10px auto 25px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.footer-names {
+    font-size: 2.5rem;
+    color: #d4af37;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+}
+
+.footer-made-by {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.footer-made-by i {
+    color: #e74c3c;
+}
+
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.footer-social a {
+    font-size: 1.8rem;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-social a.social-instagram {
+    color: #E1306C;
+}
+
+
+.footer-social a.social-whatsapp {
+    color: #25D366;
+}
+
+.footer-social a.social-github {
+    color: #24292e;
+}
+
+.footer-social a:hover {
+    transform: translateY(-5px) scale(1.1);
+}
+
+.footer-social a.social-instagram:hover {
+    color: #fd5949;
+}
+
+
+.footer-social a.social-whatsapp:hover {
+    color: #128C7E;
+}
+
+.footer-social a.social-github:hover {
+    color: #000000;
+}
+
+.footer-copyright {
+    font-size: 0.8rem;
+    color: #888;
+    letter-spacing: 0.5px;
+}

@@ -1,0 +1,571 @@
+/**
+ * Profil Mempelai, Mantra Rg Veda, Rangkaian Acara & Countdown
+ */
+
+/* ==========================================================================
+   04. PROFIL MEMPELAI & AYAT SUCI MANTRA RG VEDA
+   ========================================================================== */
+
+/* Mempelai Section Styles */
+.mempelai-section {
+    padding: 40px 50px 0px;
+    background-color: #ffffff;
+    color: #2c3e50;
+    max-width: 1300px;
+    margin: 0 auto;
+    overflow: hidden;
+    /* Mencegah elemen AOS memperpanjang tinggi/lebar halaman sebelum animasi */
+}
+
+.container {
+    max-width: 1230px;
+    margin: 0 auto;
+}
+
+/* Menghilangkan batasan container bawaan agar mengikuti max-width section */
+.mempelai-section .container,
+.event-section .container {
+    max-width: 100%;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-5 {
+    margin-top: 3rem;
+}
+
+.opening-greeting h2 {
+    color: #d4af37;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.opening-greeting p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    max-width: 1100px;
+    margin: 20px auto;
+    color: #666;
+}
+
+.couple-container {
+    display: flex;
+    flex-direction: row;
+    /* Tampilan Desktop: Bersebelahan */
+    justify-content: space-around;
+    align-items: flex-start;
+    gap: 40px;
+}
+
+.mempelai-card {
+    flex: 1;
+    padding: 20px;
+}
+
+.mempelai-img-wrapper {
+    position: relative;
+    width: 230px;
+    height: 280px;
+    margin: 0 auto 25px;
+    border: 2px solid #d4af37;
+    /* Warna Gold */
+    padding: 10px;
+    border-radius: 100px 100px 0 0;
+    /* Bentuk Arch */
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+/* Skeleton Loading Shimmer untuk Foto Profil Mempelai */
+.mempelai-img-wrapper.skeleton {
+    background-color: #ffffff;
+}
+
+.mempelai-img-wrapper.skeleton::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border-radius: 90px 90px 0 0;
+    background: linear-gradient(
+        90deg,
+        #f0f2f5 0%,
+        #e2e6ea 25%,
+        #f8f9fa 50%,
+        #e2e6ea 75%,
+        #f0f2f5 100%
+    );
+    background-size: 200% 100%;
+    animation: mempelaiSkeletonShimmer 1.8s infinite linear;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mempelai-img-wrapper.skeleton::before {
+        animation: none !important;
+    }
+}
+
+.mempelai-img-wrapper.skeleton .mempelai-img {
+    opacity: 0;
+}
+
+@keyframes mempelaiSkeletonShimmer {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.mempelai-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 90px 90px 0 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.mempelai-card .name {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    color: #bfa100;
+    min-height: 2.5rem;
+}
+
+.parents {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.parents .intro {
+    color: #666;
+    margin-bottom: 15px;
+    font-size: 0.85rem;
+}
+
+.parent-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.parent-divider {
+    font-size: 1.2rem;
+    color: #2c3e50;
+    font-weight: bold;
+    line-height: 1;
+}
+
+.address {
+    font-size: 0.8rem;
+    color: #777;
+    margin-bottom: 15px;
+    line-height: 1.4;
+    min-height: 3rem;
+}
+
+.divider {
+    font-size: 3rem;
+    color: #d4af37;
+    margin: 0;
+    align-self: center;
+}
+
+.mantra-box {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 40px 20px;
+    background: rgba(212, 175, 55, 0.05);
+    border-radius: 0px 20px 0px 20px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.mantra-box:hover {
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
+}
+
+.mantra-box::before,
+.mantra-box::after {
+    content: '';
+    position: absolute;
+    width: 70px;
+    height: 70px;
+    pointer-events: none;
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.6s ease;
+    will-change: transform, opacity;
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: 0.3;
+}
+
+.mantra-box::before {
+    top: 0;
+    left: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0 0h100v10H10v90H0V0z' fill='%23d4af37'/%3E%3Cpath d='M20 20h40v5H25v35h-5V20z' fill='%23d4af37'/%3E%3C/svg%3E");
+}
+
+.mantra-box::after {
+    bottom: 0;
+    right: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M100 100H0v-10h90V0h10v100z' fill='%23d4af37'/%3E%3Cpath d='M80 80H40v-5h35V40h5v40z' fill='%23d4af37'/%3E%3C/svg%3E");
+}
+
+.mantra-box:hover::before {
+    transform: translate(15px, 15px);
+    opacity: 0.8;
+}
+
+.mantra-box:hover::after {
+    transform: translate(-15px, -15px);
+    opacity: 0.8;
+}
+
+.mantra-icon {
+    position: relative;
+    z-index: 2;
+    font-size: 2.5rem;
+    color: #d4af37;
+    display: block;
+    margin-bottom: 15px;
+    animation: rotateSun 10s linear infinite;
+}
+
+@keyframes rotateSun {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.mantra-sanskrit {
+    position: relative;
+    z-index: 2;
+    font-size: 1.1rem;
+    color: #bfa100;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-style: italic;
+}
+
+.mantra-divider {
+    width: 80px;
+    margin: 15px auto;
+    border: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    transition: width 0.6s ease, background 0.6s ease;
+}
+
+.mantra-box:hover .mantra-divider {
+    width: 250px;
+    background: linear-gradient(90deg, transparent, #bfa100, #f7e695, #bfa100, transparent);
+}
+
+.mantra-translation {
+    position: relative;
+    z-index: 2;
+    font-size: 0.9rem;
+    color: #2c3e50;
+    line-height: 1.8;
+    font-style: italic;
+}
+
+.mantra-source {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: #2c3e50;
+    letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   05. RANGKAIAN ACARA, GOOGLE MAPS/KALENDER & HITUNG MUNDUR
+   ========================================================================== */
+
+/* Event Section Styles */
+.event-section {
+    padding: 80px 50px 40px;
+    background-color: #fdfdfd;
+    background-image: radial-gradient(#d4af37 0.5px, transparent 0.5px);
+    background-size: 30px 30px;
+    max-width: 1300px;
+    margin: 0 auto;
+    overflow: hidden;
+    /* Mengunci pemicu scrollbar dari elemen AOS fade-up */
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #bfa100;
+    margin-bottom: 20px;
+}
+
+.event-grid {
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.event-card {
+    flex: 1;
+    max-width: 500px;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+.event-arch {
+    background: #ffffff;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    padding: 50px 30px 40px 30px;
+    border-radius: 180px 180px 20px 20px;
+    /* Bentuk Arch Tinggi */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04), 0 2px 10px rgba(0, 0, 0, 0.02);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.event-arch:hover {
+    border-color: #d4af37;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.07);
+}
+
+.event-icon-top {
+    font-size: 2.5rem;
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+.event-arch h3 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+.event-arch h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    pointer-events: none;
+}
+
+.event-info {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.info-item p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+.event-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.btn-event {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    background: #d4af37;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: 0.3s;
+    border: 1px solid #d4af37;
+}
+
+.btn-event i {
+    margin-right: 5px;
+}
+
+.btn-event.outline {
+    background: transparent;
+    color: #d4af37;
+}
+
+.btn-event:hover {
+    background: #bfa100;
+    border-color: #bfa100;
+    color: white;
+}
+
+.btn-map i {
+    color: #d4af37;
+}
+
+.btn-map:hover i {
+    color: #ffffff;
+}
+
+.btn-event,
+.read-more-btn,
+.reply-btn,
+.view-reply-btn {
+    cursor: pointer;
+}
+
+.btn-event.outline:hover {
+    background: #f1efef;
+    border-color: #bfa100;
+    color: #bfa100;
+}
+
+/* Status Nonaktif (Disabled) untuk Tombol Event & Paginasi */
+.btn-event:disabled,
+.btn-event[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed !important;
+    pointer-events: none;
+    box-shadow: none;
+}
+
+.btn-event.outline:disabled,
+.btn-event.outline[disabled] {
+    background: transparent;
+    color: #9e9e9e;
+    border-color: rgba(212, 175, 55, 0.3);
+}
+
+/* Countdown Styles */
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    /* Jarak antar box yang lebih rapat agar fleksibel */
+    margin: 50px auto 0;
+    flex-wrap: nowrap;
+    /* Memaksa tetap 1 baris (4 box) secara default */
+    max-width: 600px;
+    /* Membatasi lebar total area countdown agar tetap rapi di tengah */
+    width: 100%;
+}
+
+.countdown-box {
+    flex: 1;
+    /* Membagi rata lebar container secara adil */
+    max-width: 150px;
+    /* Diperlebar agar bisa lebih fleksibel */
+    min-width: 0;
+    /* Menghapus batas minimal agar tidak memaksa turun baris */
+    min-height: 98px;
+    /* Menambah tinggi agar box tidak terlihat gepeng */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #ffffff;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 10px;
+    padding: 15px 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.countdown-box:hover {
+    border-color: #d4af37;
+}
+
+.countdown-box span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+}
+
+.countdown-box p {
+    font-size: 0.75rem;
+    margin: 0;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.closing-text {
+    max-width: 980px;
+    margin: 50px auto 30px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #666;
+}
+
+.family-section {
+    padding-bottom: 20px;
+}
+
+.family-section p {
+    font-size: 1.2rem;
+    color: #bfa100;
+    line-height: 1.5;
+}
+
+.family-names {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    color: #2c3e50;
+    max-width: 880px;
+    margin: 50px auto 0;
+}
+
+.family-side {
+    min-width: 250px;
+}
+
+.family-amp {
+    display: block;
+    margin: 5px 0;
+    color: #2c3e50;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.family-side strong {
+    display: block;
+    line-height: 1.3;
+}

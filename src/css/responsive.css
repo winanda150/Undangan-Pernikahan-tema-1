@@ -1,0 +1,537 @@
+/**
+ * Breakpoint Responsif (Desktop, Tablet, Mobile & Layar Kecil)
+ */
+
+/* ==========================================================================
+   12. BREAKPOINT RESPONSIF (DESKTOP, TABLET, MOBILE, LANDSCAPE)
+   ========================================================================== */
+
+/* Mobile */
+@media (max-width: 767px) {
+
+    .mempelai-section,
+    .event-section,
+    .attendance-section,
+    .gallery-section,
+    .gift-section {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    /* Lightbox Responsive Adjustments */
+    .lightbox-img {
+        max-height: 80vh;
+        width: auto;
+        max-width: 100%;
+    }
+
+    .lightbox-toolbar {
+        top: 10px;
+        right: 0px;
+        gap: 3px;
+    }
+
+    .lightbox-nav {
+        font-size: 1.2rem;
+        width: 40px;
+        height: 40px;
+        padding: 0;
+    }
+
+    .lightbox-prev {
+        left: 0px;
+    }
+
+    .lightbox-next {
+        right: 0px;
+    }
+
+    .lightbox-counter {
+        top: 15px;
+        left: 15px;
+        font-size: 0.9rem;
+    }
+
+    .attendance-section .container {
+        padding: 0;
+        max-width: 100%;
+    }
+
+    .section-title {
+        font-size: 1.35rem;
+        /* Ukuran lebih ramping khusus mobile */
+        margin-bottom: 15px;
+    }
+
+    .cover-content {
+        width: 100%;
+        padding: 0 20px;
+        /* Memberikan ruang agar nama tidak menyentuh pinggir layar */
+    }
+
+    .cover-content h1 {
+        font-size: 2rem;
+        /* Ukuran nama di cover lebih kecil */
+    }
+
+    .event-date {
+        font-size: 0.9rem;
+    }
+
+    .guest-name {
+        font-size: 1.3rem;
+    }
+
+    .opening-greeting h2 {
+        font-size: 1.7rem;
+    }
+
+    .opening-greeting p {
+        font-size: 0.85rem;
+        padding: 0 5px;
+    }
+
+    .mempelai-card .name {
+        font-size: 1.5rem;
+        /* Ukuran nama mempelai disesuaikan */
+    }
+
+    .couple-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .divider {
+        margin: -25px 0 10px 0;
+    }
+
+    .mantra-box {
+        padding: 30px 15px;
+        margin: 5px 0px;
+    }
+
+    .mantra-icon {
+        font-size: 2rem;
+    }
+
+    .mantra-sanskrit {
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .mantra-translation {
+        font-size: 0.85rem;
+    }
+
+    .mantra-source {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+
+    .mantra-box::before,
+    .mantra-box::after {
+        width: 45px;
+        height: 45px;
+    }
+
+    .event-card {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .event-grid {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        /* Mengurangi jarak antar kartu agar tidak terlalu jauh */
+    }
+
+    .event-arch {
+        padding: 40px 20px 30px 20px;
+        /* Memperkecil padding dalam kartu */
+        border-radius: 140px 140px 20px 20px;
+        /* Menyesuaikan lengkungan arch */
+    }
+
+    .event-arch h3 {
+        font-size: 1.5rem;
+        /* Ukuran judul acara lebih kecil di mobile */
+    }
+
+    .info-item p {
+        font-size: 0.85rem;
+        /* Ukuran teks info lebih kecil agar pas */
+    }
+
+    .btn-event {
+        padding: 10px 15px;
+        font-size: 0.8rem;
+    }
+
+    .countdown-container {
+        gap: 10px;
+        /* Mengurangi jarak antar box countdown agar tetap muat di satu baris */
+        margin-top: 30px;
+    }
+
+    .countdown-box {
+        padding: 15px 5px;
+        min-height: 80px;
+        /* Ditingkatkan agar tidak gepeng */
+        min-width: 65px;
+        /* Mengecilkan batas minimal agar 4 box tetap muat di satu baris mobile */
+    }
+
+    .countdown-box span {
+        font-size: clamp(1.1rem, 3.8vw, 1.4rem);
+        white-space: nowrap;
+    }
+
+    .closing-text.mt-5 {
+        margin-top: 1.7rem !important;
+    }
+
+    .family-section.mt-5 {
+        margin-top: 1.5rem !important;
+    }
+
+    .family-section p {
+        font-size: 1.1rem;
+    }
+
+    .family-names {
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        /* Memaksa tetap satu baris horizontal */
+        gap: 10px;
+        margin-top: 25px;
+    }
+
+    .family-side {
+        min-width: 0;
+        flex: 0.4;
+    }
+
+    .family-side strong {
+        font-size: 0.75rem;
+        word-wrap: break-word;
+        /* Memastikan kata yang terlalu panjang tidak merusak layout */
+    }
+
+    .family-amp {
+        font-size: 0.7rem;
+        margin: 2px 0;
+    }
+
+    .gallery-section {
+        padding: 10px 20px;
+        /* Padding lebih kecil untuk mobile agar foto lebih besar */
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 70px;
+        gap: 10px;
+    }
+
+    .gallery-item.landscape.momen13 {
+        display: none;
+    }
+
+    .attendance-wrapper {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .attendance-form-container,
+    .attendance-list-container {
+        width: 100%;
+        flex: none;
+        height: auto;
+        /* Reset tinggi pada tampilan mobile */
+    }
+
+    .guestbook-list {
+        max-height: 540px;
+        transition: min-height 0.25s ease;
+        /* Khusus mobile: buat area daftar komentar lebih tinggi dari form RSVP agar lebih lega saat dibaca */
+    }
+
+    /* Khusus mobile: seluruh pesan komentar otomatis rata kiri alami agar tidak ada celah spasi renggang */
+    .gb-message {
+        text-align: left !important;
+        text-justify: auto !important;
+    }
+
+    .attendance-card {
+        padding: 25px 15px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea,
+    .auth-input-wrapper input {
+        font-size: 1rem; /* Mencegah auto-zoom paksa pada iOS Safari / iPhone */
+    }
+
+    .attendance-card label {
+        font-size: 0.75rem;
+        /* Mengecilkan label form */
+    }
+
+    /* Penyesuaian Wedding Gift Mobile */
+    .gift-section {
+        padding: 20px;
+    }
+
+    .gift-layout-wrapper {
+        gap: 25px;
+    }
+
+    .gift-column {
+        padding: 30px 20px;
+        flex: 1 1 100%;
+        min-width: unset;
+    }
+
+    .gift-header i {
+        font-size: 1.4rem;
+    }
+
+    .gift-header h3 {
+        font-size: 1.0rem;
+    }
+
+    .bank-number {
+        font-size: 1.1rem;
+        letter-spacing: 1px;
+    }
+
+    .btn-copy {
+        padding: 4px 8px;
+        font-size: 0.75rem;
+    }
+
+    #main-footer {
+        padding: 40px 20px 40px;
+    }
+
+    .footer-thankyou {
+        font-size: 1rem;
+    }
+
+    .footer-description {
+        font-size: 0.8rem;
+        padding: 0 15px;
+    }
+
+    .footer-names {
+        font-size: 2rem;
+    }
+
+    .footer-social {
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+
+    .footer-social a {
+        font-size: 1.5rem;
+    }
+
+    .footer-copyright {
+        font-size: 0.7rem;
+    }
+}
+
+/* Responsive adjustment for modal buttons */
+@media (max-width: 480px) {
+
+    /* Tombol akan menumpuk di layar yang lebih kecil dari 480px */
+    .modal-content-confirm .modal-actions-confirm {
+        flex-direction: column;
+        /* Tumpuk tombol secara vertikal */
+        gap: 10px;
+        /* Jarak antar tombol yang ditumpuk */
+    }
+}
+
+/* Penyesuaian layar sempit: paginasi dan rincian bank vertikal */
+@media (max-width: 380px) {
+    .pagination-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .pagination-controls .btn-pagination {
+        padding: 7px 11px;
+        font-size: 0.72rem;
+    }
+
+    .page-indicator {
+        font-size: 0.75rem;
+    }
+
+    .bank-details-flex-wrapper {
+        flex-direction: column;
+        /* Tumpuk semua item secara vertikal */
+        align-items: flex-start;
+        /* Sejajarkan ke kiri */
+        justify-content: flex-start;
+    }
+
+    .bank-number-display {
+        order: 1;
+        /* Nomor tetap pertama */
+        margin-bottom: 5px;
+        /* Jarak di bawah nomor */
+    }
+
+    .bank-details-flex-wrapper .bank-name {
+        order: 2;
+        /* Nama menjadi kedua */
+        flex-basis: auto;
+        /* Reset flex-basis */
+        margin-top: 0;
+        margin-bottom: 8px;
+        /* Jarak di bawah nama */
+    }
+
+    .btn-copy {
+        order: 3;
+        /* Tombol menjadi ketiga, secara efektif di bawah nama */
+        margin-left: 0;
+        /* Reset margin-left: auto */
+        align-self: flex-start;
+        /* Sejajarkan tombol ke kiri */
+    }
+}
+
+@media (max-width: 359px) {
+    .cover-content {
+        margin-bottom: 20vh;
+        /* Tambahan margin untuk layar sangat pendek agar teks tetap berada di atas ombak */
+    }
+
+    .cover-content h1 {
+        font-size: 1.6rem;
+    }
+
+    .event-date {
+        font-size: 0.8rem;
+        margin-bottom: 15px;
+    }
+
+    .recipient-text {
+        font-size: 0.75rem;
+    }
+
+    .guest-name {
+        font-size: 1.1rem;
+    }
+
+    .open-btn {
+        padding: 10px 25px;
+        font-size: 0.8rem;
+    }
+
+    .opening-greeting h2 {
+        font-size: 1.4rem;
+    }
+
+    .section-title {
+        font-size: 1.25rem;
+    }
+
+    .family-section p {
+        font-size: 1rem;
+    }
+
+    .footer-names {
+        font-size: 1.8rem;
+    }
+
+    .countdown-container {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .countdown-box {
+        flex: 1 1 calc(50% - 5px);
+        max-width: none;
+        min-height: 110px;
+        min-width: 45%;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    .mempelai-section,
+    .event-section,
+    .attendance-section,
+    .gallery-section,
+    .gift-section {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    .section-title {
+        font-size: 2.2rem;
+    }
+
+    /* Penyesuaian Wedding Gift Tablet */
+    .gift-layout-wrapper {
+        gap: 30px;
+    }
+
+    .gift-column {
+        padding: 35px 25px;
+        min-width: 320px;
+    }
+
+    .gift-column-left {
+        flex: 1;
+        min-width: 360px;
+    }
+
+    .opening-greeting p {
+        font-size: 0.9rem;
+    }
+
+    .cover-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .guest-name {
+        font-size: 1.4rem;
+    }
+
+    .opening-greeting h2 {
+        font-size: 2rem;
+    }
+
+    .couple-container {
+        gap: 20px;
+    }
+
+    /* Lightbox Tablet Adjustment */
+    .lightbox-prev {
+        left: 30px;
+    }
+
+    .lightbox-next {
+        right: 30px;
+    }
+
+    .lightbox-img {
+        max-height: 75vh;
+    }
+}
+
+/* Gap lebar hanya untuk layar desktop besar */
+@media (min-width: 1200px) {
+    .attendance-wrapper {
+        gap: 50px;
+    }
+}

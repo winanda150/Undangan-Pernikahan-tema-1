@@ -130,7 +130,7 @@ flowchart TD
 | :-------------------------- | :---------------------------------------------- | :----------------------------------------------------------------------------------------------- |
 | **Core Architecture**       | `HTML5`, `CSS3`, `JavaScript (ES6+)`            | Struktur semantik, styling fleksibel tanpa framework, dan JavaScript modern modular.             |
 | **Database & Backend**      | `Google Firebase Cloud Firestore v10.7.1`       | Penyimpanan data kehadiran, doa restu, likes, replies, dan statistik secara real-time.           |
-| **Emoji & Vector Graphics** | `Twemoji (@twemoji/api) & emoji-picker-element` | Rendering emoji seragam ala WhatsApp dan keyboard pemilih emoji interaktif.                      |
+| **Emoji & Vector Graphics** | `Twemoji (@twemoji/api)`                        | Rendering emoji seragam ala WhatsApp pada ucapan dan balasan buku tamu.                          |
 | **Typography**              | `Google Fonts (Cinzel & Montserrat)`            | Kombinasi font serif klasik bernuansa sakral dan sans-serif modern yang mudah dibaca.            |
 | **Iconography**             | `Bootstrap Icons v1.11.3`                       | Ikon web berbasis font vektor yang tajam dan ringan.                                             |
 | **Scroll Animation**        | `AOS (Animate On Scroll v2.3.4)`                | Efek animasi bertahap (_fade_, _zoom_) yang disesuaikan per breakpoint layar.                    |
@@ -163,13 +163,30 @@ pawiwahan-theme-1/
 │
 ├── 🛠️ config.js                        # PUSAT KONFIGURASI UTAMA (Single Source of Truth seluruh konten)
 ├── 📄 index.html                        # Struktur utama halaman, meta SEO, & modal
-├── 🎨 style.css                         # Desain sistem, palet warna, responsivitas, & animasi
-├── ⚡ script.js                          # Logika interaktif, Firestore real-time, & lightbox
+├── 📁 src/                              # Kode sumber modular (CSS & Vanilla ES6+ Modules)
+│   ├── 📁 css/                          # Stylesheet terpisah per section, overlays, & responsive
+│   │   ├── base.css
+│   │   ├── cover.css
+│   │   ├── couple-event.css
+│   │   ├── gallery.css
+│   │   ├── guestbook.css
+│   │   ├── gift-footer.css
+│   │   ├── overlays.css
+│   │   └── responsive.css
+│   └── 📁 js/                           # Arsitektur JS modular tanpa bundler
+│       ├── main.js                      # Entry point & orkestrasi DOMContentLoaded
+│       ├── core/                        # Konfigurasi, Firebase, security, time-sync, & PWA
+│       ├── ui/                          # Toast, modal scroll lock, clipboard, & image-retry
+│       └── features/                    # Cover/musik, galeri/lightbox, & guestbook/
+│           ├── cover-music.js
+│           ├── gallery-lightbox.js
+│           └── guestbook/               # admin-auth, api, feed, actions, ui, text-utils
 ├── 📁 rules/                            # (Lokal) Konfigurasi keamanan & indeks Firestore (diabaikan .gitignore)
 │   ├── 🔒 firestore.rules               # Aturan keamanan Cloud Firestore (Security Rules)
 │   └── 📑 firestore.indexes.json        # Pengaturan Composite Indexes Firestore
 ├── 🔧 firebase.json                     # (Lokal) Konfigurasi deployment Firebase CLI (diabaikan .gitignore)
 ├── ⚙️ sw.js                             # Service Worker untuk manajemen cache & mode offline
+├── 🧹 .gitattributes                    # Normalisasi line ending LF lintas sistem operasi
 ├── 🙈 .gitignore                        # Konfigurasi pengabaian file Git ( OS, & IDE)
 ├── 📜 LICENSE.md                        # Dokumen Lisensi Komersial & Atribusi Pihak Ketiga
 └── 📘 README.md                         # Dokumentasi lengkap proyek
@@ -193,7 +210,7 @@ _Source code_ template undangan digital ini merupakan karya orisinal yang dikemb
 
 ### 1. Manajemen Konten Terpusat (`config.js`)
 
-Aplikasi ini menerapkan arsitektur _Single Source of Truth_. Seluruh konten acara — mulai dari identitas kedua mempelai, rangkaian upacara, integrasi Google Maps & Kalender, nomor rekening tanda kasih, hingga kredensial Firebase — dikonfigurasi secara terpusat melalui berkas **`config.js`**. (Adapun ayat suci mantra Rg Veda bersifat baku dan dikelola langsung secara statis pada `index.html`).
+Aplikasi ini menerapkan arsitektur _Single Source of Truth_. Seluruh konten acara — mulai dari identitas kedua mempelai, rangkaian upacara, integrasi Google Maps & Kalender, galeri foto, nomor rekening tanda kasih, hingga kredensial Firebase — dikonfigurasi secara terpusat melalui berkas **`config.js`**. (Adapun ayat suci mantra Rg Veda bersifat baku dan dikelola langsung secara statis pada `index.html`).
 
 Mesin hidrasi data bawaan akan secara otomatis memetakan nilai-nilai konfigurasi tersebut ke seluruh antarmuka pengguna tanpa memerlukan modifikasi manual pada struktur markup `index.html`:
 
@@ -219,6 +236,10 @@ window.WEDDING_CONFIG = {
         },
         list: [ ... ] // Rangkaian acara, maps, & kalender otomatis
     },
+    gallery: [
+        { src: "assets/images/gallery/gallery-01.webp", alt: "Foto Galeri 1", orientation: "portrait" },
+        // ... otomatis me-render grid masonry galeri & lightbox
+    ],
     gifts: {
         bankAccounts: [ ... ], // Otomatis me-render kartu rekening & tombol salin
         physicalGift: { ... }

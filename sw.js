@@ -14,14 +14,38 @@
 /* ==========================================================================
    01. DAFTAR ASET CACHE & KONFIGURASI
    ========================================================================== */
-const CACHE_NAME = 'pawiwahan-v30';
+const CACHE_NAME = 'pawiwahan-v35';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
     './config.js',
-    './style.css',
-    './script.js',
-    './assets/icons/favicon.ico'
+    './assets/icons/favicon.ico',
+    './src/css/base.css',
+    './src/css/cover.css',
+    './src/css/couple-event.css',
+    './src/css/gallery.css',
+    './src/css/guestbook.css',
+    './src/css/gift-footer.css',
+    './src/css/overlays.css',
+    './src/css/responsive.css',
+    './src/js/main.js',
+    './src/js/core/config-hydration.js',
+    './src/js/core/firebase.js',
+    './src/js/core/security.js',
+    './src/js/core/sw-register.js',
+    './src/js/core/time-sync.js',
+    './src/js/ui/clipboard.js',
+    './src/js/ui/image-retry.js',
+    './src/js/ui/modal.js',
+    './src/js/ui/toast.js',
+    './src/js/features/cover-music.js',
+    './src/js/features/gallery-lightbox.js',
+    './src/js/features/guestbook/admin-auth.js',
+    './src/js/features/guestbook/guestbook-actions.js',
+    './src/js/features/guestbook/guestbook-api.js',
+    './src/js/features/guestbook/guestbook-feed.js',
+    './src/js/features/guestbook/guestbook-ui.js',
+    './src/js/features/guestbook/text-utils.js'
 ];
 
 /* ==========================================================================
@@ -47,15 +71,18 @@ self.addEventListener('install', (event) => {
  */
 self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches.keys().then((cacheNames) => {
-            return Promise.all(
-                cacheNames.map((cache) => {
-                    if (cache !== CACHE_NAME) {
-                        return caches.delete(cache);
-                    }
-                })
-            );
-        }).then(() => self.clients.claim())
+        caches
+            .keys()
+            .then((cacheNames) => {
+                return Promise.all(
+                    cacheNames.map((cache) => {
+                        if (cache !== CACHE_NAME) {
+                            return caches.delete(cache);
+                        }
+                    })
+                );
+            })
+            .then(() => self.clients.claim())
     );
 });
 
@@ -82,54 +109,87 @@ self.addEventListener('fetch', (event) => {
     // 3. Strategi: Network-First untuk File Kode (HTML, CSS, JS) & Navigasi
     // Memastikan user selalu mendapatkan update UI terbaru, dengan fallback cache saat offline.
     if (event.request.url.match(/\.(html|css|js)(\?.*)?$/i) || event.request.mode === 'navigate') {
+        const isDocument = event.request.mode === 'navigate' || Boolean(event.request.url.match(/\.html(\?.*)?$/i));
         event.respondWith(
-            fetch(event.request).then((networkResponse) => {
-                if (networkResponse && networkResponse.status === 200) {
-                    const responseToCache = networkResponse.clone();
-                    caches.open(CACHE_NAME)
-                        .then((cache) => {
-                            // Normalisasi kunci cache dokumen navigasi/HTML agar tidak membengkak karena query ?to=...
-                            // Sinkronkan ke './index.html' dan './' agar offline fallback selalu identik & segar
-                            const isDocument = event.request.mode === 'navigate' || event.request.url.match(/\.html(\?.*)?$/i);
-                            if (isDocument) {
-                                return Promise.all([
-                                    cache.put('./index.html', responseToCache.clone()),
-                                    cache.put('./', responseToCache)
-                                ]);
-                            }
-                            return cache.put(event.request, responseToCache);
-                        })
-                        .catch(() => { });
-                }
-                return networkResponse;
-            }).catch(() => {
-                return caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-                    return cached || caches.match('./index.html') || caches.match('./');
-                });
-            })
+            fetch(event.request)
+                .then((networkResponse) => {
+                    if (networkResponse && networkResponse.status === 200 && !networkResponse.redirected) {
+                        const responseToCache = networkResponse.clone();
+                        caches
+                            .open(CACHE_NAME)
+                            .then((cache) => {
+                                // Normalisasi kunci cache dokumen navigasi/HTML agar tidak membengkak karena query ?to=...
+                                // Sinkronkan ke './index.html' dan './' agar offline fallback selalu identik & segar
+                                if (isDocument) {
+                                    return Promise.all([
+                                        cache.put('./index.html', responseToCache.clone()),
+                                        cache.put('./', responseToCache)
+                                    ]);
+                                }
+                                return cache.put(event.request, responseToCache);
+                            })
+                            .catch(() => {});
+                    }
+                    return networkResponse;
+                })
+                .catch(async () => {
+                    const cached = await caches.match(event.request, { ignoreSearch: true });
+                    if (cached) return cached;
+                    if (isDocument) {
+                        return (
+                            (await caches.match('./index.html')) ||
+                            (await caches.match('./')) ||
+                            new Response('Offline', { status: 503, statusText: 'Offline' })
+                        );
+                    }
+                    return Response.error();
+                })
         );
         return;
     }
 
-    // 4. Strategi: Cache-First untuk Media Statis (WebP, JPG, PNG, Font WOFF2, Favicon)
+    // 4. Strategi: Cache-First untuk Media Statis (WebP, JPG, PNG, SVG, Font WOFF/WOFF2, Favicon)
     // Mengoptimalkan LCP, rendering super cepat, dan menghemat kuota internet pengguna.
-    event.respondWith(
-        caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
-            if (cachedResponse) {
-                return cachedResponse;
-            }
-            return fetch(event.request).then((response) => {
-                const isRetryReq = /[?&]retry=/i.test(event.request.url);
-                if (!isRetryReq && response && response.status === 200 && event.request.url.match(/\.(webp|jpg|jpeg|png|woff2|ico)(\?.*)?$/i)) {
+    const isRetryReq = /[?&]retry=/i.test(event.request.url);
+    const fetchAndCacheMedia = () =>
+        fetch(event.request)
+            .then((response) => {
+                if (
+                    response &&
+                    response.status === 200 &&
+                    !response.redirected &&
+                    event.request.url.match(/\.(webp|jpg|jpeg|png|svg|woff|woff2|ico)(\?.*)?$/i)
+                ) {
                     const responseToCache = response.clone();
-                    caches.open(CACHE_NAME)
-                        .then((cache) => cache.put(event.request, responseToCache))
-                        .catch(() => { });
+                    let cacheKey = event.request;
+                    if (isRetryReq) {
+                        try {
+                            const cleanUrl = new URL(event.request.url);
+                            cleanUrl.searchParams.delete('retry');
+                            cleanUrl.searchParams.delete('t');
+                            cacheKey = cleanUrl.toString();
+                        } catch (e) {
+                            cacheKey = null;
+                        }
+                    }
+                    if (cacheKey) {
+                        caches
+                            .open(CACHE_NAME)
+                            .then((cache) => cache.put(cacheKey, responseToCache))
+                            .catch(() => {});
+                    }
                 }
                 return response;
-            }).catch(() => {
-                return caches.match(event.request, { ignoreSearch: true });
+            })
+            .catch(async () => {
+                return (await caches.match(event.request, { ignoreSearch: true })) || Response.error();
             });
-        })
+
+    event.respondWith(
+        isRetryReq
+            ? fetchAndCacheMedia()
+            : caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
+                  return cachedResponse || fetchAndCacheMedia();
+              })
     );
 });

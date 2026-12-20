@@ -1,0 +1,156 @@
+/**
+ * Reset Dasar, Tipografi Global, Scrollbar & Fallback AOS
+ */
+
+/* ==========================================================================
+   01. RESET DASAR, TIPOGRAFI GLOBAL & SCROLLBAR
+   ========================================================================== */
+
+/* Optimization for Bootstrap Icons Performance */
+@font-face {
+    font-family: "bootstrap-icons";
+    src: url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff2?dd67030699838ea613ee6dbda90effa6") format("woff2"),
+        url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/fonts/bootstrap-icons.woff?dd67030699838ea613ee6dbda90effa6") format("woff");
+    font-display: swap;
+}
+
+:root {
+    --scrollbar-thumb: #d4af37;
+    --scrollbar-thumb-hover: #bfa100;
+    --scrollbar-track: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+}
+
+/* Kunci Scroll & Sembunyikan Scrollbar Sepenuhnya Sebelum Undangan Dibuka */
+html {
+    overflow: hidden;
+    /* Kunci scroll root sepenuhnya di awal */
+    height: 100%;
+}
+
+html:not(.allow-scroll) {
+    scrollbar-width: none;
+    scrollbar-gutter: auto;
+}
+
+html:not(.allow-scroll)::-webkit-scrollbar,
+body:not(.allow-scroll)::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+body {
+    font-family: 'Montserrat', 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Segoe UI Symbol', sans-serif;
+    background-color: #ffffff;
+    overflow: hidden;
+    height: 100%;
+}
+
+/* Izinkan Scroll & Tampilkan Scrollbar Cantik Setelah Tombol Buka Undangan Diklik */
+html.allow-scroll {
+    scrollbar-gutter: stable;
+}
+
+html.allow-scroll.lightbox-open,
+html.allow-scroll.modal-open {
+    scrollbar-gutter: auto;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    html.allow-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+}
+
+@supports selector(::-webkit-scrollbar) {
+    html.allow-scroll::-webkit-scrollbar,
+    body.allow-scroll::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    html.allow-scroll::-webkit-scrollbar-button,
+    body.allow-scroll::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    html.allow-scroll::-webkit-scrollbar-track,
+    body.allow-scroll::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+    }
+
+    html.allow-scroll::-webkit-scrollbar-thumb,
+    body.allow-scroll::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--scrollbar-thumb), var(--scrollbar-thumb-hover));
+        border-radius: 10px;
+        border: 2px solid var(--scrollbar-track);
+        /* Memberikan efek padding di dalam track */
+    }
+
+    html.allow-scroll::-webkit-scrollbar-thumb:hover,
+    body.allow-scroll::-webkit-scrollbar-thumb:hover {
+        background: var(--scrollbar-thumb-hover);
+    }
+}
+
+html.allow-scroll,
+body.allow-scroll {
+    overflow-y: auto;
+    /* Gunakan auto agar lebih natural namun tetap stabil karena gutter */
+    overflow-x: hidden;
+    height: auto;
+}
+
+/* Mencegah ghost horizontal scroll akibat animasi AOS fade-left/right */
+[data-aos] {
+    pointer-events: none;
+    /* Mengoptimalkan performa animasi pada mobile */
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.allow-scroll [data-aos] {
+    pointer-events: auto;
+}
+
+html.aos-fallback [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+}
+
+.cinzel-font {
+    font-family: 'Cinzel', serif;
+}
+
+/* Menjamin tidak ada scroll horizontal di semua level */
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body,
+body:focus,
+body:active {
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    border: none;
+    box-shadow: none;
+}
